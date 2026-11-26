@@ -1,0 +1,6 @@
+/bin/
+/alert-chatops-bridge
+*.test
+*.out
+.env
+/config.json

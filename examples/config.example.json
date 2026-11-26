@@ -1,0 +1,24 @@
+{
+  "listen": "127.0.0.1:9094",
+  "auth_token_env": "BRIDGE_AUTH_TOKEN",
+  "dedupe_window": "1m",
+  "rate_limit_per_minute": 30,
+  "max_alerts_per_message": 10,
+  "receivers": {
+    "ops-bale": {
+      "type": "bale",
+      "token_env": "BALE_BOT_TOKEN",
+      "chat_id": "123456789"
+    },
+    "ops-telegram": {
+      "type": "telegram",
+      "token_env": "TELEGRAM_BOT_TOKEN",
+      "chat_id": "-1001234567890"
+    },
+    "ops-rocketchat": {
+      "type": "rocketchat",
+      "webhook_url_env": "ROCKETCHAT_WEBHOOK_URL",
+      "channel": "#alerts"
+    }
+  }
+}

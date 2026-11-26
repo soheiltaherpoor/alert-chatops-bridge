@@ -1,0 +1,19 @@
+# Prometheus alert rules for the bridge itself.
+groups:
+  - name: alert-chatops-bridge
+    rules:
+      - alert: BridgeDeliveryFailing
+        expr: increase(alert_bridge_requests_total{result="upstream_error"}[10m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Bridge cannot deliver to {{ $labels.receiver }}"
+      - alert: BridgeRateLimited
+        expr: increase(alert_bridge_requests_total{result="rate_limited"}[10m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Bridge is rate-limiting {{ $labels.receiver }}: an alert storm is in progress"
+      - alert: BridgeUnauthorizedRequests
+        expr: increase(alert_bridge_unauthorized_total[10m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Requests with a wrong or missing token are reaching the bridge"

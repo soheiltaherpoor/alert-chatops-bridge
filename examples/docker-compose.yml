@@ -1,0 +1,11 @@
+services:
+  alert-chatops-bridge:
+    image: alert-chatops-bridge        # build with: make docker
+    restart: unless-stopped
+    read_only: true
+    volumes:
+      - ./config.json:/config.json:ro  # set "listen": ":9094" in this file
+    environment:
+      BRIDGE_AUTH_TOKEN: ${BRIDGE_AUTH_TOKEN}
+      BALE_BOT_TOKEN: ${BALE_BOT_TOKEN}
+    # No "ports:" on purpose: Alertmanager reaches it over the compose network.

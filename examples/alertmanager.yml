@@ -1,0 +1,18 @@
+# Fragment for alertmanager.yml. Alertmanager reads the bearer token from a file,
+# so the secret never sits in this config.
+route:
+  receiver: ops-bale
+  group_by: [alertname, instance]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: ops-bale
+    webhook_configs:
+      - url: http://alert-chatops-bridge:9094/alert/ops-bale
+        send_resolved: true
+        http_config:
+          authorization:
+            type: Bearer
+            credentials_file: /etc/alertmanager/bridge-token
